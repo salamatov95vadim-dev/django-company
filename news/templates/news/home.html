@@ -1,0 +1,27 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+
+<h2>Главная страница</h2>
+
+<p>Добро пожаловать на сайт нашей компании.</p>
+<p>Здесь публикуются последние новости, события и важная информация.</p>
+
+<h3>Последние новости</h3>
+
+{% for item in latest_news %}
+    <div>
+        <h4>
+            <a href="{% url 'news_detail' item.pk %}">
+                {{ item.title }}
+            </a>
+        </h4>
+
+        <p>{{ item.content|truncatewords:20 }}</p>
+        <p>Дата: {{ item.publication_date }}</p>
+    </div>
+{% empty %}
+    <p>Новостей пока нет.</p>
+{% endfor %}
+
+{% endblock %}

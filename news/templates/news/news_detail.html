@@ -1,0 +1,44 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+
+<h2>{{ news_item.title }}</h2>
+
+{% if news_item.image %}
+    <img src="{{ news_item.image.url }}" width="300">
+{% endif %}
+
+<p>{{ news_item.content }}</p>
+
+<p>Автор: {{ news_item.author.username }}</p>
+<p>Дата публикации: {{ news_item.publication_date }}</p>
+
+<hr>
+
+<h3>Комментарии</h3>
+
+{% for comment in comments %}
+    <div>
+        <p><b>{{ comment.user.username }}</b></p>
+        <p>{{ comment.text }}</p>
+        <p>{{ comment.created_at }}</p>
+    </div>
+{% empty %}
+    <p>Комментариев пока нет.</p>
+{% endfor %}
+
+<hr>
+
+{% if user.is_authenticated %}
+    <h3>Добавить комментарий</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить</button>
+    </form>
+{% else %}
+    <p>Чтобы оставить комментарий, нужно войти.</p>
+{% endif %}
+
+{% endblock %}
